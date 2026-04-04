@@ -395,7 +395,7 @@ export async function runInstaller(): Promise<void> {
     message: 'Port number',
     initialValue: String(DEFAULT_PORT),
     validate: (value) => {
-      const num = parseInt(value, 10)
+      const num = parseInt(value ?? '', 10)
       if (isNaN(num) || num < 1 || num > 65535) {
         return 'Please enter a valid port (1-65535)'
       }
